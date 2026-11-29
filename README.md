@@ -70,6 +70,26 @@ Sanitized, illustrative configurations are in [configs/](configs/). They are exa
 
 See [verification notes](evidence/verification.md) for the test commands and interpretation. Packet-counter changes, along with confirming the Employee VM was reachable from the firewall, helped distinguish an intentional block from an offline endpoint.
 
+## Screenshots of test results
+
+These are cropped terminal captures from the actual UTM/Ubuntu lab.
+
+**1. Guest internet access and Corporate network isolation**
+
+![Guest VM reaches the internet but cannot ping the Employee VM](evidence/guest-connectivity-isolation.png)
+
+**2. Firewall packet filtering**
+
+![Default FORWARD DROP packet counter showing blocked traffic](evidence/forward-drop-counter.png)
+
+*This screenshot captures an initial count of four dropped packets; a subsequent repeat test increased the counter to eight, as documented in the [verification notes](evidence/verification.md).*
+
+**3. Guest access to firewall SSH blocked**
+
+![Guest SSH attempt timed out and firewall INPUT counter registered dropped packets](evidence/guest-ssh-block.png)
+
+Other evidence: [Three firewall network interfaces](evidence/firewall-interfaces.png) · [Employee internet and DNS](evidence/employee-connectivity-dns.png) · [NAT rules after reboot](evidence/nat-after-reboot.png).
+
 ## Troubleshooting experience
 
 **DNS failure after static-IP assignment:** Employee VM could ping 1.1.1.1 but could not resolve google.com. Checked resolver state using resolvectl, added nameservers in Netplan, applied changes safely, and verified DNS resolution.
@@ -105,4 +125,4 @@ sudo netfilter-persistent save
 - [configs/](configs/) — Network, firewall, NAT, and forwarding configuration examples
 - [evidence/verification.md](evidence/verification.md) — Reproducible verification commands and observed results
 
-*Future enhancement: add cropped, non-sensitive screenshots of the verified tests.*
+*Screenshots of tested behavior are linked above; this remains an IPv4 learning lab rather than a production-hardened deployment.*
