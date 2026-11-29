@@ -1,0 +1,2 @@
+# Saved on the firewall as /etc/sysctl.d/99-corporate-firewall.conf
+net.ipv4.ip_forward=1
