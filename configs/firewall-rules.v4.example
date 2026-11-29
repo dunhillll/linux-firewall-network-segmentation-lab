@@ -1,0 +1,19 @@
+# IPv4 rules representing the lab's observed iptables configuration.
+# For a disposable UTM lab only; not intended for production restoration.
+*filter
+:INPUT ACCEPT [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+-A INPUT -i enp0s3 -p tcp -m tcp --dport 22 -j DROP
+-A FORWARD -i enp0s1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A FORWARD -s 192.168.10.0/24 -i enp0s2 -o enp0s1 -j ACCEPT
+-A FORWARD -s 192.168.20.0/24 -i enp0s3 -o enp0s1 -j ACCEPT
+COMMIT
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+-A POSTROUTING -s 192.168.10.0/24 -o enp0s1 -j MASQUERADE
+-A POSTROUTING -s 192.168.20.0/24 -o enp0s1 -j MASQUERADE
+COMMIT
